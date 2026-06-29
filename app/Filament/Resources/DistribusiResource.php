@@ -7,8 +7,11 @@ use App\Models\Distribusi;
 use App\Models\PenerimaBantuan;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Infolists\Components\Grid;
+use Filament\Infolists\Components\ImageEntry;
+use Filament\Infolists\Components\Section;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
-use Filament\Infolists\Components\Entry;
 use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -132,7 +135,7 @@ class DistribusiResource extends Resource
                 Forms\Components\FileUpload::make('bukti_foto')
                     ->label('Foto Bukti Distribusi')
                     ->image()
-                    ->nullable()
+                    ->required()
                     ->directory('distribusi')
                     ->visibility('public'),
             ]),
@@ -143,18 +146,41 @@ class DistribusiResource extends Resource
     {
         return $infolist
             ->schema([
-                Entry::make('penerimaBantuan.hasilSaw.masyarakat.nama_lengkap')
-                    ->label('Penerima'),
-                Entry::make('penerimaBantuan.bantuan.nama_bantuan')
-                    ->label('Paket'),
-                Entry::make('penerimaBantuan.bantuan.items')
-                    ->label('Isi Paket')
-                    ->getStateUsing(function ($record) {
-                        $items = $record->penerimaBantuan?->bantuan?->items;
-                        return $items?->map(
-                            fn ($i) => "{$i->nama_item}: {$i->pivot->jumlah} {$i->satuan}"
-                        )->implode(', ') ?? '-';
-                    }),
+                Grid::make(3)->schema([
+                    Section::make('Informasi Distribusi')
+                        ->schema([
+                            TextEntry::make('petugas.name')
+                                ->label('Didistribusikan oleh'),
+                            TextEntry::make('tanggal_distribusi')
+                                ->label('Tanggal')
+                                ->date('d F Y'),
+                            TextEntry::make('catatan')
+                                ->columnSpanFull(),
+                        ])->columnSpan(2),
+
+                    Section::make('Bukti Foto')
+                        ->schema([
+                            ImageEntry::make('bukti_foto')
+                                ->label(false)
+                                ->width('100%')
+                                ->height('auto'),
+                        ])->columnSpan(1),
+                ]),
+
+                Section::make('Detail Penerima & Bantuan')
+                    ->schema([
+                        TextEntry::make('penerimaBantuan.hasilSaw.masyarakat.nama_lengkap')
+                            ->label('Nama Penerima'),
+                        TextEntry::make('penerimaBantuan.hasilSaw.masyarakat.nik')
+                            ->label('NIK'),
+                        TextEntry::make('penerimaBantuan.bantuan.nama_bantuan')
+                            ->label('Paket Bantuan Diterima')
+                            ->getStateUsing(fn ($record) => "{$record->penerimaBantuan->bantuan->nama_bantuan} ({$record->penerimaBantuan->bantuan->periode})"),
+                        TextEntry::make('penerimaBantuan.bantuan.items')
+                            ->label('Isi Paket')
+                            ->listWithLineBreaks()
+                            ->getStateUsing(fn ($record) => $record->penerimaBantuan?->bantuan?->items->map(fn ($i) => "{$i->nama_item}: {$i->pivot->jumlah} {$i->satuan}")->all() ?? []),
+                    ])->columns(2),
             ]);
     }
 
@@ -179,6 +205,7 @@ class DistribusiResource extends Resource
 
                 Tables\Columns\ImageColumn::make('bukti_foto')
                     ->label('Bukti')
+                    ->visibility('public')
                     ->circular(),
 
                 Tables\Columns\TextColumn::make('catatan')

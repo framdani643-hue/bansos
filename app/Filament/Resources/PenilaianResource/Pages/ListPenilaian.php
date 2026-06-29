@@ -6,7 +6,7 @@ use App\Filament\Resources\PenilaianResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
-class ListPenilaians extends ListRecords
+class ListPenilaian extends ListRecords
 {
     protected static string $resource = PenilaianResource::class;
 

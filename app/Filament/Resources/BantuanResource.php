@@ -89,7 +89,7 @@ class BantuanResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListBantuans::route('/'),
+'index'  => Pages\ListBantuans::route('/'),
             'create' => Pages\CreateBantuan::route('/create'),
             'edit'   => Pages\EditBantuan::route('/{record}/edit'),
         ];

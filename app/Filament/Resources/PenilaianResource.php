@@ -114,7 +114,7 @@ class PenilaianResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListPenilaians::route('/'),
+            'index'  => Pages\ListPenilaian::route('/'),
             'create' => Pages\CreatePenilaian::route('/create'),
             'edit'   => Pages\EditPenilaian::route('/{record}/edit'),
         ];

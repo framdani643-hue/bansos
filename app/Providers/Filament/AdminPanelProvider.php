@@ -9,8 +9,9 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use App\Filament\Widgets\StatistiquesWidget;
-use App\Filament\Widgets\HasilTerbaikWidget;
+use App\Filament\Widgets\MasyarakatChart;
+use App\Filament\Widgets\DistribusiHasilChart;
+use App\Filament\Widgets\MasyarakatStatsOverview;
 use App\Filament\Pages\Dashboard;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -36,11 +37,13 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Dashboard::class,
+                \App\Filament\Pages\LaporanAdmin::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
-                StatistiquesWidget::class,
-                HasilTerbaikWidget::class,
+                MasyarakatStatsOverview::class,
+                MasyarakatChart::class,
+                DistribusiHasilChart::class,
             ])
             ->middleware([
                 EncryptCookies::class,

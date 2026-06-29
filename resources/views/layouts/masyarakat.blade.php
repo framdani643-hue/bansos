@@ -40,11 +40,6 @@
                     <a href="{{ route('masyarakat.hasil') }}" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors hover:bg-[var(--grain-100)]" style="color:var(--grain-800)">Hasil</a>
                     <a href="{{ route('masyarakat.distribusi') }}" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors hover:bg-[var(--grain-100)]" style="color:var(--grain-800)">Bantuan</a>
                     <a href="{{ route('masyarakat.profil.edit') }}" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors hover:bg-[var(--grain-100)]" style="color:var(--grain-800)">Profil</a>
-                    <div class="relative mx-1">
-                        <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
-                            Notifikasi {{ $unreadCount ?? 0 }}
-                        </span>
-                    </div>
                     <form method="POST" action="{{ route('logout') }}" class="ml-2">
                         @csrf
                         <button type="submit" class="px-3 py-2 text-sm font-medium rounded-lg transition-colors hover:bg-red-50 text-red-600">Keluar</button>

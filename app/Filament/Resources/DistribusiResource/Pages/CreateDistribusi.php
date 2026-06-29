@@ -19,4 +19,8 @@ class CreateDistribusi extends CreateRecord
 
         $distribusi->penerimaBantuan?->update(['status' => 'disalurkan']);
     }
+        protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

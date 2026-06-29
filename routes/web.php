@@ -35,5 +35,10 @@ Route::middleware(['auth', 'verified'])->prefix('dashboard')->name('masyarakat.'
     Route::get('/distribusi',      [DistribusiController::class, 'index'])->name('distribusi');
 });
 
+Route::middleware(['web', 'auth', 'verified'])->prefix('admin')->group(function () {
+    Route::get('/laporan/pdf/{jenis}', [\App\Http\Controllers\Admin\LaporanPdfController::class, 'cetak'])
+        ->name('admin.laporan.pdf');
+});
+
 // Auth routes dari Breeze
 require __DIR__.'/auth.php';

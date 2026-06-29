@@ -123,12 +123,23 @@ class PenerimaBantuanResource extends Resource
                     ->icon('heroicon-o-check')
                     ->color('success')
                     ->visible(fn ($record) => $record->status === 'menunggu')
-                    ->action(function ($record) {
+                    ->action(function (PenerimaBantuan $record) {
+                        $token = Str::upper(Str::random(8));
                         $record->update([
                             'status' => 'disetujui',
-                            'verifikasi_token' => Str::upper(Str::random(8)), // Membuat token unik
+                            'verifikasi_token' => $token,
                         ]);
-                        Notification::make()->title('Penerima disetujui')->body('Kode verifikasi dan notifikasi telah disiapkan untuk masyarakat yang bersangkutan.')->success()->send();
+
+                        // Notifikasi untuk admin yang melakukan aksi
+                        Notification::make()->title('Penerima disetujui')->body("{$record->hasilSaw->masyarakat->nama_lengkap} telah disetujui.")->success()->send();
+
+                        // Notifikasi untuk masyarakat yang bersangkutan
+                        if ($recipient = $record->hasilSaw?->masyarakat?->user) {
+                            Notification::make()
+                                ->title('Anda Ditetapkan Sebagai Penerima Bantuan')
+                                ->body("Selamat! Anda telah disetujui untuk menerima paket bantuan. Kode verifikasi Anda: {$token}")
+                                ->success()->sendToDatabase($recipient);
+                        }
                     }),
 
                 Tables\Actions\EditAction::make(),

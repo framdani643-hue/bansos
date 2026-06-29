@@ -40,10 +40,7 @@ class MasyarakatObserver
      */
     public function deleted(Masyarakat $masyarakat)
     {
-        // Hapus hasil SAW yang terkait langsung dengan masyarakat yang dihapus.
-        $masyarakat->hasilSaw()->delete();
-
-        // Hasil ranking periode ini juga menjadi tidak valid.
+        // Jika ada masyarakat yang dihapus, hasil ranking periode ini menjadi tidak valid.
         $this->invalidateCurrentPeriodResults('dihapus');
     }
 
